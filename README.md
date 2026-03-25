@@ -1,45 +1,46 @@
-# 3-Bot Crypto Trading System
+# 3-Bot 암호화폐 자동매매 시스템
 
-> **MACD Momentum · RSI+VWAP Reversal · CVD Divergence**
-> Built for Binance · Testnet-first · Python 3.11+
-
----
-
-## What Is This?
-
-This project runs **three independent algorithmic trading bots** on Binance simultaneously, each using a different strategy to trade BTC, ETH, and SOL on 5-minute candles.
-
-| Bot | Strategy | Market Condition |
-|-----|----------|-----------------|
-| **MACD** | EMA crossover momentum (3/15/3) | Trending markets |
-| **RSI + VWAP** | Counter-trend reversal at extremes | Ranging / overextended moves |
-| **CVD** | Cumulative Volume Delta divergence | Volume-price divergence |
-
-All three bots share a single **Risk Manager** that enforces position limits and a daily drawdown halt.
+> **MACD 모멘텀 · RSI+VWAP 반전 · CVD 다이버전스**
+> Binance 거래소 연동 · 테스트넷 기본 설정 · Python 3.11+
 
 ---
 
-## Features
+## 이 프로그램이 뭔가요?
 
-- Backtest on 2024 historical data before going live
-- Real-time terminal dashboard (Rich UI)
-- Multi-layer risk controls (position limits, daily drawdown halt, per-trade size cap)
-- Testnet by default — your real money is never touched until you explicitly flip the switch
-- Fully configurable via a single `config.py`
+세 가지 전략을 사용하는 **독립적인 자동매매 봇 3개**를 동시에 실행합니다.
+BTC, ETH, SOL의 5분봉을 기준으로 Binance에서 자동으로 매매합니다.
+
+| 봇 | 전략 | 잘 맞는 시장 상황 |
+|----|------|-----------------|
+| **MACD** | EMA 크로스오버 모멘텀 (3/15/3) | 추세 장 |
+| **RSI + VWAP** | 극단값에서 역추세 진입 | 횡보 / 과매수·과매도 구간 |
+| **CVD** | 거래량-가격 다이버전스 | 숨겨진 매집/분산 구간 |
+
+세 봇은 **공통 리스크 매니저** 하나를 공유하며 포지션 한도와 일일 손실 한도를 함께 관리합니다.
 
 ---
 
-## Requirements
+## 주요 기능
 
-- Python **3.11** or higher
-- A free [Binance account](https://www.binance.com) (testnet is 100% free, no real money needed)
+- 실거래 전 2024년 과거 데이터로 백테스트 가능
+- 터미널 실시간 대시보드 (Rich UI)
+- 다층 리스크 관리 (포지션 수 제한, 일일 낙폭 자동 정지, 트레이드 사이즈 상한)
+- **기본값이 테스트넷** — 설정을 바꾸지 않으면 실제 돈은 절대 건드리지 않음
+- `config.py` 하나로 모든 파라미터 조정 가능
+
+---
+
+## 필요한 것
+
+- Python **3.11** 이상
+- [Binance 계정](https://www.binance.com) (테스트넷은 무료, 실제 돈 불필요)
 - Windows / macOS / Linux
 
 ---
 
-## Quick Start (5 minutes)
+## 빠른 시작 (약 5분)
 
-### Step 1 — Clone & install dependencies
+### 1단계 — 코드 다운로드 및 의존성 설치
 
 ```bash
 git clone https://github.com/sinmb79/CLAUDE-MADE-ME3-TRADING-BOTS-IN--15MINUTES.git
@@ -48,7 +49,7 @@ cd CLAUDE-MADE-ME3-TRADING-BOTS-IN--15MINUTES
 pip install -r requirements.txt
 ```
 
-> Tip: use a virtual environment to keep dependencies isolated:
+> 가상환경 사용을 권장합니다:
 > ```bash
 > python -m venv venv
 > source venv/bin/activate      # macOS / Linux
@@ -58,44 +59,44 @@ pip install -r requirements.txt
 
 ---
 
-### Step 2 — Get free Binance Testnet API keys
+### 2단계 — Binance 테스트넷 API 키 발급 (무료)
 
-1. Go to **[https://testnet.binance.vision/](https://testnet.binance.vision/)**
-2. Log in with your GitHub account
-3. Click **"Generate HMAC_SHA256 Key"**
-4. Copy the **API Key** and **Secret Key**
+1. **[https://testnet.binance.vision/](https://testnet.binance.vision/)** 접속
+2. GitHub 계정으로 로그인
+3. **"Generate HMAC_SHA256 Key"** 클릭
+4. **API Key**와 **Secret Key**를 복사
 
-> Testnet uses fake money. You can't lose anything.
+> 테스트넷은 가상 자금을 사용합니다. 실제 손실 없음.
 
 ---
 
-### Step 3 — Configure your keys
+### 3단계 — API 키 설정
 
 ```bash
 cp .env.example .env
 ```
 
-Open `.env` and fill in your testnet keys:
+`.env` 파일을 열어 아래와 같이 입력합니다:
 
 ```
-BINANCE_API_KEY=paste_your_api_key_here
-BINANCE_API_SECRET=paste_your_secret_key_here
+BINANCE_API_KEY=발급받은_API_키_입력
+BINANCE_API_SECRET=발급받은_시크릿_키_입력
 TESTNET=true
 ```
 
-**Important:** Keep `TESTNET=true` until you have validated the bot thoroughly.
+> **중요:** 충분히 검증하기 전까지 `TESTNET=true`를 유지하세요.
 
 ---
 
-### Step 4 — Run a backtest first
+### 4단계 — 백테스트 먼저 실행 (필수 권장)
 
-Always validate strategies on historical data before live trading:
+실거래 전 반드시 과거 데이터로 전략을 검증하세요:
 
 ```bash
 python main.py backtest
 ```
 
-This fetches 2024 data for BTCUSDT, ETHUSDT, SOLUSDT and prints a summary like:
+아래와 같은 결과가 출력됩니다:
 
 ```
 Fetching historical data 2024-01-01 → 2024-12-31 …
@@ -103,109 +104,109 @@ Fetching historical data 2024-01-01 → 2024-12-31 …
   ETHUSDT: 105120 bars
   SOLUSDT: 105120 bars
 
-[MACD]   BTCUSDT | Trades: 142 | Win: 51.4% | PnL: $+34.21 | MaxDD: 4.1% | Sharpe: 1.23 | PF: 1.41
-[RSI]    BTCUSDT | Trades:  87 | Win: 54.0% | PnL: $+19.84 | MaxDD: 3.2% | Sharpe: 0.98 | PF: 1.28
-[CVD]    BTCUSDT | Trades:  63 | Win: 49.2% | PnL: $+11.07 | MaxDD: 5.7% | Sharpe: 0.87 | PF: 1.19
+[MACD]  BTCUSDT | 거래: 142회 | 승률: 51.4% | PnL: $+34.21 | 최대낙폭: 4.1% | Sharpe: 1.23 | PF: 1.41
+[RSI]   BTCUSDT | 거래:  87회 | 승률: 54.0% | PnL: $+19.84 | 최대낙폭: 3.2% | Sharpe: 0.98 | PF: 1.28
+[CVD]   BTCUSDT | 거래:  63회 | 승률: 49.2% | PnL: $+11.07 | 최대낙폭: 5.7% | Sharpe: 0.87 | PF: 1.19
 ...
 ```
 
-> The backtest takes 2–5 minutes due to Binance API rate limits.
+> Binance API 속도 제한으로 인해 2~5분 정도 소요됩니다.
 
 ---
 
-### Step 5 — Run live on testnet
+### 5단계 — 테스트넷에서 실거래 실행
 
 ```bash
-# Option A: Live trading only (logs to logs/live_trader.log)
+# 옵션 A: 거래만 실행 (로그는 logs/live_trader.log에 저장)
 python main.py live
 
-# Option B: Live trading + real-time terminal dashboard
+# 옵션 B: 거래 + 실시간 터미널 대시보드
 python main.py dashboard
 ```
 
-Stop with `Ctrl+C` at any time.
+종료는 `Ctrl+C`.
 
 ---
 
-## Dashboard
+## 대시보드 화면
 
-Running `python main.py dashboard` shows a live terminal UI:
+`python main.py dashboard` 실행 시 아래와 같은 실시간 화면이 표시됩니다:
 
 ```
-┌─────────────────── MACD Bot ───────────────────┐
-│ [11:32:01] Signal BUY BTCUSDT $50 @ 68234.10  │
-│ [11:31:31] No signal — holding                 │
+┌──────────────────── MACD 봇 ───────────────────┐
+│ [11:32:01] BUY 신호 BTCUSDT $50 @ 68234.10    │
+│ [11:31:31] 신호 없음 — 대기 중                 │
 │ ...                                            │
-│ P&L: +$12.40 | Trades: 8 | Win: 62.5%         │
+│ 수익: +$12.40 | 거래: 8회 | 승률: 62.5%       │
 └────────────────────────────────────────────────┘
-┌──────── Recent Executions ─────────────────────┐
-│ Bot   Side  Size   Price       P&L             │
-│ MACD  BUY   $50    68234.10    —               │
-│ RSI   SELL  $50    3521.44     +$2.10          │
+┌────────────────── 최근 체결 내역 ──────────────┐
+│ 봇    방향   크기    체결가      수익           │
+│ MACD  BUY   $50    68234.10    —              │
+│ RSI   SELL  $50    3521.44     +$2.10         │
 └────────────────────────────────────────────────┘
 ```
 
-Refreshes every 2 seconds.
+2초마다 자동 갱신됩니다.
 
 ---
 
-## Project Structure
+## 프로젝트 구조
 
 ```
-├── main.py                  Entry point — routes CLI commands
-├── config.py                All parameters (edit here to tune)
-├── backtest.py              Event-driven historical backtester
-├── live_trader.py           Async live trading loop
-├── risk_manager.py          Global risk enforcement gate
-├── dashboard.py             Rich terminal dashboard
-├── .env.example             API key template (copy to .env)
-├── requirements.txt         Python dependencies
+├── main.py                  진입점 — CLI 명령 분기
+├── config.py                모든 파라미터 설정 (여기서 조정)
+├── backtest.py              이벤트 기반 과거 데이터 백테스터
+├── live_trader.py           비동기 실시간 매매 루프
+├── risk_manager.py          전역 리스크 관리 게이트
+├── dashboard.py             Rich 터미널 대시보드
+├── .env.example             API 키 템플릿 (이 파일을 .env로 복사)
+├── requirements.txt         Python 의존성 목록
 │
 ├── exchange/
-│   └── binance_client.py    Binance REST API wrapper
+│   └── binance_client.py    Binance REST API 래퍼
 │
 ├── strategies/
-│   ├── base_strategy.py     Abstract base class (Signal / Trade dataclasses)
-│   ├── macd_strategy.py     MACD EMA crossover bot
-│   ├── rsi_vwap_strategy.py RSI oversold/overbought + VWAP filter bot
-│   └── cvd_strategy.py      Cumulative Volume Delta divergence bot
+│   ├── base_strategy.py     추상 기반 클래스 (Signal / Trade 데이터클래스)
+│   ├── macd_strategy.py     MACD EMA 크로스오버 봇
+│   ├── rsi_vwap_strategy.py RSI 과매수/과매도 + VWAP 필터 봇
+│   └── cvd_strategy.py      누적 거래량 델타 다이버전스 봇
 │
 └── logs/
-    └── live_trader.log      Runtime log (auto-created, not in git)
+    └── live_trader.log      실행 로그 (자동 생성, git 미포함)
 ```
 
 ---
 
-## Configuration
+## 설정 가이드
 
-All tunable parameters are in `config.py`. You never need to touch strategy files directly.
+모든 조정은 `config.py` 하나에서만 합니다. 전략 파일을 직접 수정할 필요가 없습니다.
 
-### Trading Universe
+### 거래 종목 및 타임프레임
 
 ```python
 SYMBOLS   = ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
 TIMEFRAME = "5m"
 ```
 
-### Risk Controls
+### 리스크 설정
 
 ```python
 RISK = {
-    "max_risk_per_trade_pct": 1.0,    # Max 1% of account per trade
-    "max_open_positions":     3,       # Max 3 concurrent positions (across all bots)
-    "max_daily_drawdown_pct": 5.0,    # Auto-halt all bots if daily loss hits 5%
-    "default_stop_loss_pct":  2.0,    # SL = entry price ± 2%
-    "default_take_profit_pct": 4.0,   # TP = entry price ± 4%  (2:1 R/R)
+    "max_risk_per_trade_pct": 1.0,    # 트레이드당 계좌의 최대 1%
+    "max_open_positions":     3,       # 전체 봇 합산 최대 3개 동시 포지션
+    "max_daily_drawdown_pct": 5.0,    # 일일 손실 5% 초과 시 전체 봇 자동 정지
+    "default_stop_loss_pct":  2.0,    # 손절 = 진입가 ± 2%
+    "default_take_profit_pct": 4.0,   # 익절 = 진입가 ± 4%  (리스크 대비 보상 2:1)
 }
 ```
 
-### Strategy Parameters
+### 전략별 파라미터
 
 ```python
 MACD_PARAMS = {
-    "fast": 3, "slow": 15, "signal": 3,  # EMA periods
-    "min_size_usd": 5,                    # Weak signal trade size
-    "max_size_usd": 50,                   # Strong signal trade size
+    "fast": 3, "slow": 15, "signal": 3,  # EMA 기간
+    "min_size_usd": 5,                    # 약한 신호일 때 거래 금액
+    "max_size_usd": 50,                   # 강한 신호일 때 거래 금액
 }
 
 RSI_VWAP_PARAMS = {
@@ -216,119 +217,120 @@ RSI_VWAP_PARAMS = {
 }
 
 CVD_PARAMS = {
-    "lookback": 20,                 # Bars to look back for divergence
-    "divergence_pct": 0.5,          # Minimum divergence threshold (%)
+    "lookback": 20,          # 다이버전스 탐지 기준 봉 수
+    "divergence_pct": 0.5,   # 최소 다이버전스 임계값 (%)
     "max_size_usd": 50,
 }
 ```
 
-### Backtest Date Range
+### 백테스트 기간
 
 ```python
 BACKTEST = {
     "start": "2024-01-01",
     "end":   "2024-12-31",
-    "initial_capital": 1000.0,
-    "fee_pct": 0.075,       # Binance standard fee
-    "slippage_pct": 0.05,
+    "initial_capital": 1000.0,   # 초기 자본금 (달러)
+    "fee_pct": 0.075,             # Binance 표준 수수료
+    "slippage_pct": 0.05,         # 슬리피지 가정치
 }
 ```
 
 ---
 
-## Strategy Details
+## 전략 상세 설명
 
-### Bot 1: MACD Momentum (3/15/3)
+### 봇 1: MACD 모멘텀 (3/15/3)
 
-Detects momentum shifts using EMA crossovers.
+EMA 크로스오버를 이용해 모멘텀 전환을 포착합니다.
 
-- **Buy signal:** MACD line crosses **above** signal line
-- **Sell signal:** MACD line crosses **below** signal line
-- **Size boost:** Larger position when the cross happens below/above the zero line (stronger momentum confirmation)
-- **Best in:** Trending markets (strong directional moves)
+- **매수 신호:** MACD 선이 시그널 선을 **위로** 돌파
+- **매도 신호:** MACD 선이 시그널 선을 **아래로** 돌파
+- **사이즈 강화:** 크로스가 영(0)선 아래/위에서 발생하면 더 강한 신호로 판단 → 최대 사이즈 사용
+- **적합한 상황:** 방향성이 명확한 추세 장
 
-### Bot 2: RSI + VWAP Reversal
+### 봇 2: RSI + VWAP 반전
 
-Counter-trend bot that fades overextended moves.
+과열·과매도 구간을 역추세로 공략합니다.
 
-- **Buy signal:** RSI < 30 (oversold) AND price < VWAP AND RSI is turning up
-- **Sell signal:** RSI > 70 (overbought) AND price > VWAP AND RSI is turning down
-- **Filter:** The "turning" condition avoids catching a knife — only enters when momentum is already reversing
-- **Best in:** Sideways / ranging markets
+- **매수 신호:** RSI < 30 (과매도) AND 가격 < VWAP AND RSI가 반등 시작
+- **매도 신호:** RSI > 70 (과매수) AND 가격 > VWAP AND RSI가 하락 시작
+- **필터 조건:** RSI가 이미 방향을 틀기 시작했을 때만 진입 (칼날 잡기 방지)
+- **적합한 상황:** 횡보 / 박스권 장
 
-### Bot 3: CVD Divergence
+### 봇 3: CVD 다이버전스
 
-Tracks the delta between buy and sell volume (Cumulative Volume Delta).
+매수 거래량과 매도 거래량의 누적 차이(CVD)를 추적합니다.
 
-- **Buy signal:** Price near recent low BUT buy pressure (CVD) is NOT at a new low → buyers defending
-- **Sell signal:** Price near recent high BUT sell pressure (CVD) is not at a new high → sellers absorbing
-- **Best in:** Pre-breakout setups, hidden accumulation/distribution zones
-
----
-
-## Risk Management
-
-Every trade passes through `RiskManager.approve()` before execution:
-
-```
-1. Is the system halted? (daily loss limit hit) → reject
-2. Are max open positions reached?              → reject
-3. Has daily drawdown exceeded 5%?              → halt + reject
-4. Does trade size exceed 1% of equity?         → reject
-5. All checks pass                              → approved
-```
-
-The daily halt **auto-resets at UTC 00:00** each day.
+- **매수 신호:** 가격이 최근 저점 부근인데 CVD는 새 저점을 만들지 않음 → 매수세가 가격을 방어 중
+- **매도 신호:** 가격이 최근 고점 부근인데 CVD는 새 고점을 만들지 않음 → 매도세가 흡수 중
+- **적합한 상황:** 브레이크아웃 직전, 숨겨진 매집/분산 구간
 
 ---
 
-## Going Live (Real Money)
+## 리스크 매니저 동작 원리
 
-> Only do this after extensive testnet validation.
+모든 주문은 실행 전 `RiskManager.approve()`를 반드시 통과해야 합니다:
 
-1. Create a **live API key** on [binance.com](https://www.binance.com) with **only Spot Trading permission** (no withdrawal permission)
-2. Update `.env`:
+```
+1. 시스템이 정지(halt) 상태인가?          → 거부
+2. 최대 동시 포지션(3개)에 도달했는가?    → 거부
+3. 일일 낙폭이 5%를 초과했는가?           → 전체 정지 후 거부
+4. 거래 사이즈가 계좌의 1%를 초과하는가?  → 거부
+5. 모든 조건 통과                          → 승인
+```
+
+일일 정지는 **UTC 00:00 자정에 자동 해제**됩니다.
+
+---
+
+## 실거래 전환 방법 (실제 돈 사용 시)
+
+> 테스트넷에서 충분히 검증한 후에만 진행하세요.
+
+1. [binance.com](https://www.binance.com)에서 실거래 API 키 발급
+   - **Spot Trading 권한만** 부여 (출금 권한 절대 부여 금지)
+2. `.env` 파일 수정:
    ```
-   BINANCE_API_KEY=your_live_api_key
-   BINANCE_API_SECRET=your_live_api_secret
+   BINANCE_API_KEY=실거래_API_키
+   BINANCE_API_SECRET=실거래_시크릿_키
    TESTNET=false
    ```
-3. Consider reducing `max_size_usd` values in `config.py` for initial live runs
-4. Monitor `logs/live_trader.log` closely
+3. `config.py`에서 `max_size_usd` 값을 작게 줄여 초기 테스트
+4. `logs/live_trader.log`를 주의 깊게 모니터링
 
 ---
 
-## Frequently Asked Questions
+## 자주 묻는 질문
 
-**Q: Do I need a paid Binance subscription?**
-A: No. A free account works. Testnet requires only a GitHub login.
+**Q: Binance 유료 구독이 필요한가요?**
+A: 아닙니다. 무료 계정으로 충분합니다. 테스트넷은 GitHub 로그인만 있으면 됩니다.
 
-**Q: Can I add more symbols (e.g., BNBUSDT)?**
-A: Yes. Add the symbol string to `SYMBOLS` in `config.py`.
+**Q: 종목을 추가할 수 있나요? (예: BNBUSDT)**
+A: 네. `config.py`의 `SYMBOLS` 리스트에 심볼 문자열을 추가하면 됩니다.
 
-**Q: Can I add my own strategy?**
-A: Yes. Subclass `BaseStrategy` in `strategies/base_strategy.py`, implement `generate_signal(df)`, and add your class to `LiveTrader` in `live_trader.py`.
+**Q: 나만의 전략을 추가할 수 있나요?**
+A: 네. `strategies/base_strategy.py`의 `BaseStrategy`를 상속하고 `generate_signal(df)` 메서드를 구현한 뒤, `live_trader.py`의 `LiveTrader`에 봇을 추가하면 됩니다.
 
-**Q: Why does the backtest take so long?**
-A: Binance API has rate limits. Fetching a full year of 5m data for 3 symbols requires many API calls.
+**Q: 백테스트가 왜 오래 걸리나요?**
+A: Binance API 속도 제한 때문입니다. 3개 종목의 1년치 5분봉 데이터를 가져오려면 많은 API 호출이 필요합니다.
 
-**Q: The bot places no trades — why?**
-A: Common causes: (1) `max_size_usd` in config exceeds 1% of your testnet equity — reduce sizes or increase testnet balance; (2) Market conditions don't match strategy signals.
+**Q: 봇이 아무 거래도 안 해요.**
+A: 흔한 원인 두 가지: (1) `config.py`의 `max_size_usd`가 계좌 잔고의 1%를 초과함 → 사이즈를 줄이거나 테스트넷 잔고를 늘리세요; (2) 현재 시장 상황이 전략 신호 조건에 맞지 않음.
 
 ---
 
-## Disclaimer
+## 주의사항 및 면책 조항
 
-> **This software is for educational purposes only.**
+> **이 소프트웨어는 교육 목적으로 제공됩니다.**
 >
-> - Cryptocurrency trading involves significant financial risk.
-> - Past backtest results do NOT guarantee future performance.
-> - Always run on testnet first. Validate thoroughly before using real funds.
-> - Never trade with money you cannot afford to lose entirely.
-> - The authors take no responsibility for financial losses.
+> - 암호화폐 거래는 상당한 재정적 위험을 수반합니다.
+> - 과거 백테스트 성과는 미래 수익을 보장하지 않습니다.
+> - 반드시 테스트넷에서 먼저 검증하세요.
+> - 잃어도 괜찮은 금액만 투자하세요.
+> - 이 프로그램 사용으로 인한 재정적 손실에 대해 개발자는 책임을 지지 않습니다.
 
 ---
 
-## License
+## 라이선스
 
-MIT License — free to use, modify, and distribute.
+MIT License — 자유롭게 사용, 수정, 배포 가능합니다.
